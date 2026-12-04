@@ -1,0 +1,5 @@
+# Copyright (c) 2026 Jolla Mobile Ltd.
+# Words missing from the Traditional T9 list: word, tab, frequency.
+# The list tops out at 222 for "the".
+I	205
+a	210

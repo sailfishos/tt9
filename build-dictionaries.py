@@ -18,6 +18,8 @@ DEFINITIONS = HERE / "tt9" / "app" / "languages" / "definitions"
 DICTIONARIES = HERE / "tt9" / "app" / "languages" / "dictionaries"
 READMES = HERE / "tt9" / "docs" / "dictionaries"
 HUNSPELL = HERE / "libreoffice-dictionaries"
+# Words a source list lacks, as <locale>.tsv: word, tab, frequency.
+EXTRA_WORDS = HERE / "extra-words"
 
 # Locales whose word list is a LibreOffice hunspell dictionary instead of the
 # CSV named in the layout. The Traditional T9 CSVs for these languages carry a
@@ -228,6 +230,22 @@ def collect_words(csv_path, mapping, sounds):
             if previous is None or frequency > previous:
                 best[key] = frequency
     return best, skipped
+
+
+def add_extra_words(locale, best, mapping):
+    path = EXTRA_WORDS / ("%s.tsv" % locale)
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.split("#", 1)[0].rstrip()
+        if not line:
+            continue
+        word, _sep, frequency = line.partition("\t")
+        sequence = digit_sequence(word, mapping)
+        if sequence is None:
+            raise SystemExit("%s: extra word %r is not on the keys" % (path.name, word))
+        key = (sequence, word)
+        best[key] = max(best.get(key, 0), parse_frequency(frequency))
 
 
 def read_hunspell_text(path):
@@ -497,6 +515,7 @@ def build_word_list(locale, dictionary, keys, sounds, output):
             print("skip %s dictionary: missing %s" % (locale, csv_path), file=sys.stderr)
             return False
         words, skipped = collect_words(csv_path, mapping, sounds)
+    add_extra_words(locale, words, mapping)
     if not words:
         print("skip %s dictionary: no words mapped" % locale, file=sys.stderr)
         return False
