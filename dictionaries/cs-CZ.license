@@ -1,0 +1,19 @@
+cs-CZ keypad dictionary — licensing
+===================================
+
+This word list combines two sources and is distributed under both licenses:
+
+1) Word forms: LibreOffice Czech spell-checking dictionary (cs_CZ),
+   licensed under the GNU General Public License.
+   Full text: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+2) Word frequencies / selection: OpenSubtitles 2018 word counts via
+   hermitdave/FrequencyWords, licensed under Creative Commons
+   Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+   Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+SPDX-License-Identifier: GPL-2.0-or-later AND CC-BY-SA-4.0
+
+Attribution:
+  OpenSubtitles (http://www.opensubtitles.org/), OPUS / OpenSubtitles2018.
+  LibreOffice Czech dictionary contributors (P. Kolar, M. Posta, and others).

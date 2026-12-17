@@ -20,6 +20,9 @@ READMES = HERE / "tt9" / "docs" / "dictionaries"
 HUNSPELL = HERE / "libreoffice-dictionaries"
 # Words a source list lacks, as <locale>.tsv: word, tab, frequency.
 EXTRA_WORDS = HERE / "extra-words"
+# A word list committed here as <locale>.csv, used when the submodule CSV cannot
+# ship. A matching <locale>.txt and <locale>.license document the sources.
+LOCAL_DICTIONARIES = HERE / "dictionaries"
 
 # Locales whose word list is a LibreOffice hunspell dictionary instead of the
 # CSV named in the layout. The Traditional T9 CSVs for these languages carry a
@@ -475,6 +478,14 @@ def write_hunspell_notice(notices, locale):
 
 
 def write_notice(notices, locale, dictionary):
+    local_notice = LOCAL_DICTIONARIES / ("%s.txt" % locale)
+    local_license = LOCAL_DICTIONARIES / ("%s.license" % locale)
+    if local_notice.is_file() and local_license.is_file():
+        doc = notices / ("%s.txt" % locale)
+        license_path = notices / ("%s.license" % locale)
+        doc.write_text(local_notice.read_text(encoding="utf-8"), encoding="utf-8")
+        license_path.write_text(local_license.read_text(encoding="utf-8"), encoding="utf-8")
+        return doc.name, license_path.name
     if locale in HUNSPELL_SOURCES:
         return write_hunspell_notice(notices, locale)
     readme = find_readme(dictionary)
@@ -500,7 +511,10 @@ def build_layout(definition, output):
 
 def build_word_list(locale, dictionary, keys, sounds, output):
     mapping = load_mapping(keys)
-    if locale in HUNSPELL_SOURCES:
+    local_csv = LOCAL_DICTIONARIES / ("%s.csv" % locale)
+    if local_csv.is_file():
+        words, skipped = collect_words(local_csv, mapping, sounds)
+    elif locale in HUNSPELL_SOURCES:
         source_dir = HUNSPELL / HUNSPELL_SOURCES[locale]["directory"]
         if not source_dir.is_dir():
             print("skip %s dictionary: missing %s" % (locale, source_dir), file=sys.stderr)

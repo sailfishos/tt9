@@ -1,0 +1,25 @@
+Czech (cs-CZ) keypad dictionary for tt9
+=======================================
+
+Word list
+---------
+dictionaries/cs-CZ.csv (word, tab, frequency). The words are valid Czech forms
+taken from the LibreOffice Czech spell-checking dictionary (cs_CZ); kept are the
+forms that also occur in the OpenSubtitles 2018 Czech word-count list, and each
+word's frequency is derived from its count there, log-scaled to 0..222 like the
+English dictionary.
+  Words:  LibreOffice cs_CZ dictionary
+          https://github.com/LibreOffice/dictionaries  (cs_CZ)
+          Origin: Czech ispell dictionary by Petr Kolar and many contributors,
+          later adapted for OpenOffice.org / LibreOffice; 2021 revision by
+          Miroslav Posta (www.translatoblog.cz). License: GNU GPL.
+  Freq.:  OpenSubtitles 2018 via hermitdave/FrequencyWords (content/2018/cs).
+          Derived from OpenSubtitles 2018: http://opus.nlpl.eu/OpenSubtitles2018.php
+          Citation: P. Lison and J. Tiedemann, 2016, OpenSubtitles2016 (LREC 2016).
+          License: CC BY-SA 4.0.
+
+The combined word list is licensed GPL-2.0-or-later AND CC-BY-SA-4.0.
+
+Compiled and contributed to tt9 by 72ka <2hp@seznam.cz>. This covers the
+selection and packaging for tt9, not authorship of the underlying word data,
+which stays with the sources above.
